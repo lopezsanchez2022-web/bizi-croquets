@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bizi-Croquets | Pedalea contra el Cierzo</title>
+  <style>
+    /* Estilos generales y paleta inspirada en Zaragoza y Bizi */
+    :root {
+      --rojo-bizi: #d32f2f;
+      --rojo-oscuro: #9a0007;
+      --dorado-croqueta: #f59e0b;
+      --fondo: #f8fafc;
+      --texto: #1e293b;
+      --blanco: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: var(--fondo); color: var(--texto); line-height: 1.6; }
+
+    /* Cabecera y navegación */
+    header { background-color: var(--rojo-bizi); color: var(--blanco); padding: 1rem 5%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    header h1 { font-size: 1.6rem; display: flex; align-items: center; gap: 0.5rem; }
+    nav a { color: var(--blanco); text-decoration: none; margin-left: 1.2rem; font-weight: 600; font-size: 0.95rem; }
+    nav a:hover { text-decoration: underline; color: #fde047; }
+
+    /* Contenido principal (Hero) */
+    .hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 3rem 5%; background: linear-gradient(135deg, #fff5f5 0%, #fef3c7 100%); border-bottom: 2px solid #e2e8f0; gap: 2rem; }
+    .hero-texto { flex: 1 1 450px; }
+    .hero-texto h2 { font-size: 2.1rem; color: var(--rojo-oscuro); margin-bottom: 1rem; line-height: 1.2; }
+    .hero-texto p { font-size: 1.05rem; margin-bottom: 1.5rem; color: #334155; }
+    .btn { background-color: var(--rojo-bizi); color: var(--blanco); padding: 0.8rem 1.5rem; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1rem; transition: background 0.2s; }
+    .btn:hover { background-color: var(--rojo-oscuro); }
+    .hero-imagen { flex: 1 1 280px; background: var(--blanco); border: 2px dashed var(--dorado-croqueta); border-radius: 16px; padding: 2rem; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .hero-imagen .icono-grande { font-size: 4rem; display: block; margin-bottom: 0.5rem; }
+
+    /* Contenedor de funcionalidades */
+    main { max-width: 1100px; margin: 2rem auto; padding: 0 5%; display: grid; gap: 2rem; }
+    section { background: var(--blanco); padding: 2rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); border-left: 6px solid var(--rojo-bizi); }
+    section.destacada { border-left-color: var(--dorado-croqueta); background: #fffbeb; }
+    section h3 { font-size: 1.4rem; margin-bottom: 0.8rem; color: var(--rojo-oscuro); }
+
+    /* Controles interactivos de simulación */
+    .formulario-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    select, input[type="text"] { width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px; margin-top: 0.3rem; }
+    .resultado-box { margin-top: 1.2rem; padding: 1rem; background: var(--blanco); border-radius: 8px; border: 1px solid #fcd34d; font-weight: bold; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+    .tag { background: #fee2e2; color: var(--rojo-oscuro); padding: 0.4rem 0.9rem; border-radius: 20px; font-size: 0.9rem; font-weight: 600; }
+
+    /* Pie de página */
+    footer { background-color: #1e293b; color: #cbd5e1; text-align: center; padding: 1.5rem 5%; margin-top: 3rem; font-size: 0.9rem; }
+    footer a { color: #fde047; }
+  </style>
+</head>
+<body>
+
+  <!-- Cabecera con menú de navegación -->
+  <header>
+    <h1>🚲 Bizi-Croquets</h1>
+    <nav>
+      <a href="#f1">1. Perfil Tapas</a>
+      <a href="#f2">2. Croquetómetro Cierzo</a>
+      <a href="#f3">3. Mapa y Canje</a>
+      <a href="index.html">← Versión básica</a>
+    </nav>
+  </header>
+
+  <!-- Zona principal (Hero) -->
+  <div class="hero">
+    <div class="hero-texto">
+      <h2>Pedalea contra el Cierzo, gana croquetas por Zaragoza</h2>
+      <p>Transformamos tus desplazamientos en bicicleta pública en recompensas gastronómicas reales. Cruzamos las estaciones de Bizi Zaragoza con el viento de AEMET para premiar tu esfuerzo.</p>
+      <a href="#f2"><button class="btn">Calcular mi ruta ahora</button></a>
+    </div>
+    <div class="hero-imagen">
+      <span class="icono-grande">🚲💨 ➔ 🥟</span>
+      <strong>Modo Cierzo Activo</strong>
+      <p>Viento actual en Zaragoza: 35 km/h (NO)<br>Multiplicador activo: <strong>x2 Croquetas</strong></p>
+    </div>
+  </div>
+
+  <!-- Secciones de funcionalidades F1, F2 y F3 -->
+  <main>
+    <!-- F1 -->
+    <section id="f1">
+      <h3>F1. Perfil gastronómico y preferencias</h3>
+      <p>Personaliza tus recompensas eligiendo tus tapas favoritas y guardando tus bares preferidos de Zaragoza.</p>
+      <div class="tags">
+        <span class="tag">✓ Croqueta de Jamón Ibérico</span>
+        <span class="tag">✓ Croqueta de Boletus</span>
+        <span class="tag">+ Torreznos</span>
+        <span class="tag">+ Queso de cabra</span>
+      </div>
+    </section>
+
+    <!-- F2 -->
+    <section id="f2" class="destacada">
+      <h3>F2. Cálculo de ruta y "Croquetómetro" con Cierzo</h3>
+      <p>Selecciona tu estación de origen y destino para calcular los kilómetros y el extra por viento en contra (AEMET):</p>
+      <div class="formulario-grid">
+        <div>
+          <label>Estación Origen (Bizi):</label>
+          <select id="origen">
+            <option>01 - Plaza España</option>
+            <option>14 - Paraninfo / Gran Vía</option>
+            <option>42 - Estación Delicias</option>
+          </select>
+        </div>
+        <div>
+          <label>Estación Destino (Bizi):</label>
+          <select id="destino">
+            <option>85 - Campus Río Ebro (Actur)</option>
+            <option>05 - Plaza del Pilar</option>
+            <option>28 - Parque Grande</option>
+          </select>
+        </div>
+        <div>
+          <label>Viento AEMET (simulado):</label>
+          <select id="viento">
+            <option value="2">Cierzo fuerte en contra (x2)</option>
+            <option value="1.5">Brisa moderada (x1.5)</option>
+            <option value="1">Sin viento (x1)</option>
+          </select>
+        </div>
+      </div>
+      <div class="resultado-box" id="resultado">
+        Distancia estimada: 4,2 km | Recompensa: 6 Croquetas ganadas (incluye bono Cierzo)
+      </div>
+    </section>
+
+    <!-- F3 -->
+    <section id="f3">
+      <h3>F3. Mapa de bares y canje de recompensas</h3>
+      <p>Tienes <strong>14 croquetas acumuladas</strong>. Bares colaboradores cerca de tu estación de destino:</p>
+      <ul style="margin-left: 1.5rem; margin-top: 0.8rem;">
+        <li><strong>Taberna El Tubo (150 m):</strong> Especialidad en Croqueta de Jamón — <em>Canje: 10 croquetas = 1 tapa</em></li>
+        <li><strong>La Bóveda del Actur (220 m):</strong> Especialidad en Boletus — <em>Canje: 12 croquetas = 1 tapa + bebida</em></li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer>
+    <p>Proyecto <strong>Bizi-Croquets</strong> | Equipo: [Marina e Izarbe] – [B2CT]</p>
+    <p>Fuentes de datos abiertos: Ayuntamiento de Zaragoza (Bizi) y AEMET OpenData</p>
+  </footer>
+
+</body>
+</html>
