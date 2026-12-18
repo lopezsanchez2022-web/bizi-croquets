@@ -1,0 +1,6 @@
+id;estacion_origen;estacion_destino;viento_cierzo;croquetas_ganadas;bar_recomendado
+1;Plaza España;Campus Río Ebro;Fuerte (35 km/h);8;La Bóveda del Actur
+2;Paraninfo;Plaza del Pilar;Brisa (15 km/h);3;Taberna El Tubo
+3;Estación Delicias;Parque Grande;Sin viento;2;Bar El Circo
+4;Actur Rey Fernando;Plaza Aragón;Fuerte (40 km/h);10;El Champi
+5;Puente de Piedra;Estación Goya;Moderado (20 km/h);5;Casa Lac

@@ -2,41 +2,57 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Bizi-Croquets</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bizi-Croquets | Rutas y Recompensas</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f8fafc; color: #1e293b; margin: 0; padding: 2rem; }
+    .contenedor { max-width: 1000px; margin: auto; background: #ffffff; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); border-top: 6px solid #d32f2f; }
+    h1 { color: #d32f2f; margin-top: 0; }
+    p { color: #475569; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+    th, td { padding: 0.85rem; text-align: left; border-bottom: 1px solid #e2e8f0; }
+    th { background-color: #d32f2f; color: white; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.05em; }
+    tr:hover { background-color: #fef3c7; }
+    footer { margin-top: 2rem; text-align: center; font-size: 0.85rem; color: #64748b; }
+  </style>
 </head>
 <body>
-  <header>
-    <h1>Bizi-Croquets</h1>
-    <nav>
-      <a href="#f1">Perfil gastronómico</a> |
-      <a href="#f2">Croquetómetro Cierzo</a> |
-      <a href="#f3">Mapa y canje</a> |
-      <a href="index-ia.html">Ver versión avanzada</a>
-    </nav>
-  </header>
+  <div class="contenedor">
+    <h1>🚲 Bizi-Croquets — Tabla de Rutas desde CSV</h1>
+    <p>Datos cargados dinámicamente desde <code>proyectos.csv</code>.</p>
+    <table id="tabla-datos">
+      <thead></thead>
+      <tbody></tbody>
+    </table>
+    <footer>Proyecto Bizi-Croquets | Datos cargados con JavaScript (fetch)</footer>
+  </div>
 
-  <main>
-    <h2>Pedalea contra el Cierzo, gana croquetas por Zaragoza</h2>
-    <p>Bizi-Croquets es una app para jóvenes, estudiantes y turistas de Zaragoza que transforma sus trayectos en bicicleta pública en recompensas gastronómicas. Cruzando los datos de estaciones Bizi con el viento de AEMET, calculamos tu esfuerzo real contra el Cierzo y lo convertimos en croquetas ganadas y recomendaciones de bares locales.</p>
+  <script>
+    fetch('proyectos.csv')
+      .then(respuesta => respuesta.text())
+      .then(texto => {
+        const lineas = texto.trim().split(/\r?\n/);
+        if (lineas.length === 0) return;
 
-    <section id="f1">
-      <h2>F1. Perfil gastronómico y registro</h2>
-      <p>Crea tu perfil, elige tus tapas favoritas (croquetas de jamón, boletus, torreznos) y guarda tus bares preferidos de Zaragoza.</p>
-    </section>
+        const separador = lineas[0].includes(';') ? ';' : ',';
+        const thead = document.querySelector('#tabla-datos thead');
+        const tbody = document.querySelector('#tabla-datos tbody');
 
-    <section id="f2">
-      <h2>F2. Cálculo de ruta y Croquetómetro con Cierzo</h2>
-      <p>Selecciona tu estación Bizi de origen y destino. Calculamos la distancia y consultamos el viento en tiempo real (AEMET) para multiplicar tus croquetas si pedaleas contra el Cierzo.</p>
-    </section>
+        lineas.forEach((linea, index) => {
+          const columnas = linea.split(separador).map(c => c.replace(/^"|"$/g, '').trim());
+          const tr = document.createElement('tr');
 
-    <section id="f3">
-      <h2>F3. Mapa de bares y canje de recompensas</h2>
-      <p>Consulta tu saldo de croquetas acumuladas, descubre bares cercanos a tu estación de destino según tus gustos y canjea puntos por tapas.</p>
-    </section>
-  </main>
+          columnas.forEach(dato => {
+            const celda = document.createElement(index === 0 ? 'th' : 'td');
+            celda.textContent = dato;
+            tr.appendChild(celda);
+          });
 
-  <footer>
-    <p>Equipo Bizi-Croquets ([Marina e Izarbe]) – [2BCT] | Datos: Ayuntamiento de Zaragoza y AEMET OpenData</p>
-  </footer>
+          if (index === 0) thead.appendChild(tr);
+          else tbody.appendChild(tr);
+        });
+      })
+      .catch(error => console.error('Error al cargar el CSV:', error));
+  </script>
 </body>
 </html>
